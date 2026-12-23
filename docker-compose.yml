@@ -1,0 +1,37 @@
+
+services:
+  app:
+    build: .
+    image: self-healing-monitor
+    container_name: self-healing-container
+    ports:
+      - "5000:5000"
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus
+    container_name: self-healing-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana
+    container_name: self-healing-grafana
+    ports:
+      - "3001:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
+    restart: unless-stopped
+
+volumes:
+  prometheus_data:
+    external: true
+    name: 11689dca8fda9b5c644131b956245e2f307f0beb14a7fa915bab33eaae157b02
+
+  grafana_data:
+    external: true
+    name: self-healing-grafana-data

@@ -1,0 +1,23 @@
+
+# Python cache files
+__pycache__/
+*.pyc
+*.pyo
+
+# Python virtual environment
+.venv/
+venv/
+
+# Runtime logs
+logs/*.log
+
+# Grafana backup files
+grafana-backup/
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Operating system files
+.DS_Store
+Thumbs.db
